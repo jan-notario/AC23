@@ -1,0 +1,14 @@
+C:\Users\User\Desktop\programacio\AC23\bin\Debug\net9.0\AC23.exe
+C:\Users\User\Desktop\programacio\AC23\bin\Debug\net9.0\AC23.deps.json
+C:\Users\User\Desktop\programacio\AC23\bin\Debug\net9.0\AC23.runtimeconfig.json
+C:\Users\User\Desktop\programacio\AC23\bin\Debug\net9.0\AC23.dll
+C:\Users\User\Desktop\programacio\AC23\bin\Debug\net9.0\AC23.pdb
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.AssemblyInfoInputs.cache
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.AssemblyInfo.cs
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.dll
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\refint\AC23.dll
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.pdb
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\AC23.genruntimeconfig.cache
+C:\Users\User\Desktop\programacio\AC23\obj\Debug\net9.0\ref\AC23.dll
