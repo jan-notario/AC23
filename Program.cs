@@ -1,170 +1,193 @@
-﻿// Act 1
+using System;
+using System.Collections.Generic;
 
-// public class Calculator
-// {
-//     public int number1, number2, sum;
+namespace GestionVideojuegos
+{
+    public abstract class Videojuego
+    {
+        public string Nombre { get; set; }
+        public int Publicacion { get; set; }
+        public string Estudio { get; set; }
 
-//     public void calculate()
-//     {
-//         number1 = 10;
-//         number2 = 20;
-//         sum = number1 + number2;
-//     }
+        public Videojuego(string nombre, int publicacion, string estudio)
+        {
+            Nombre = nombre;
+            Publicacion = publicacion;
+            Estudio = estudio;
+        }
 
-//     public void print()
-//     {
-//         Console.WriteLine(sum);
-//     }
-// } //FALTA 3
+        public abstract void MostrarInformacion();
+    }
 
-// Act 2
+    public class JuegoShoot : Videojuego
+    {
+        public int Pegi { get; set; }
+        private Random random = new Random();
 
-// public class UserManager
-// {
-//     public void p(string n, int a, string e)
-//     {
-//         if (a > 18)
-//         {
-//             if (n.Length > 0)
-//             {
-//                 if (e.Length > 0)
-//                 {
-//                     // Procesar usuario
-//                     Console.WriteLine("Usuario creado");
-//                 }
-//                 else
-//                 {
-//                     Console.WriteLine("Email vacío");
-//                 }
-//             }
-//             else
-//             {
-//                 Console.WriteLine("Nombre vacío");
-//             }
-//         }
-//         else
-//         {
-//             Console.WriteLine("Usuario menor de edad");
-//         }
-//     }
-// }
+        public JuegoShoot(string nombre, int publicacion, string estudio, int pegi) 
+            : base(nombre, publicacion, estudio)
+        {
+            Pegi = pegi;
+        }
 
-// 1. Se deberia de cambiar el nombre del metodo p a un nombre mas descriptivo como CreateUser, las variables n, a, e tambien deberian de tener nombres mas descriptivos como name, age, email  
-// 2. Hay demasiados niveles de anidacion, se deberian de poner menos cantidad de ifs anidados
-// 3. simplificar las condiciones para mejorar la legibilidad del codigo (poner que en caso de que falle alguna condicion se salga del metodo)
+        public int ObtenerHorasCompletado()
+        {
+            return random.Next(5, 101);
+        }
 
-// Act 3
+        public override void MostrarInformacion()
+        {
+            Console.WriteLine($"[Shoot] Nombre: {Nombre} | Año: {Publicacion} | Estudio: {Estudio} | PEGI: {Pegi}+ | Horas estimadas: {ObtenerHorasCompletado()}h");
+        }
+    }
 
-// using System.ComponentModel.DataAnnotations;
+    public class AventuraGrafica : Videojuego
+    {
+        public AventuraGrafica(string nombre, int publicacion, string estudio) 
+            : base(nombre, publicacion, estudio) { }
 
-// public void ProcessOrder(Order o)
-// {
-//     // Validar
-//     ValidateOrder(o);
+        public override void MostrarInformacion()
+        {
+            Console.WriteLine($"[Aventura Gráfica] Nombre: {Nombre} | Año: {Publicacion} | Estudio: {Estudio}");
+        }
+    }
 
-//     // Calcular
-//     CalculateTotal(o);
+    public class Simulacion : Videojuego
+    {
+        public string Ambito { get; set; }
+        private Random random = new Random();
 
-//     // Aplicar descuento
-//     ApplyDiscount(o);
+        public Simulacion(string nombre, int publicacion, string estudio, string ambito) 
+            : base(nombre, publicacion, estudio)
+        {
+            Ambito = ambito;
+        }
 
-//     // Guardar
-//     database.SaveOrder(o);
+        public int ObtenerTurnosCompletado()
+        {
+            return random.Next(50, 501);
+        }
 
-//     // Enviar email
-//     string msg = "Tu pedido es: " + total;
-//     emailService.Send(o.Customer.Email, msg);
-// }
+        public override void MostrarInformacion()
+        {
+            Console.WriteLine($"[Simulación] Nombre: {Nombre} | Año: {Publicacion} | Estudio: {Estudio} | Ámbito: {Ambito} | Turnos estimados: {ObtenerTurnosCompletado()}");
+        }
+    }
 
-// public bool ValidateOrder(Order o)
-// {
-//     if (o.Items.Count == 0) return false;
-//     if (o.Customer == null) return false;
-//     return true;
-// }
+    class Program
+    {
+        static List<Videojuego> listaJuegos = new List<Videojuego>();
 
-// public decimal CalculateTotal(Order o)
-// {
-//     decimal total = 0;
-//     foreach (var item in o.Items)
-//     {
-//         total += item.Price * item.Quantity;
-//     }
-// }
+        static void Main(string[] args)
+        {
+            int opcion = 0;
+            do
+            {
+                Console.WriteLine("\n--- SISTEMA DE GESTIÓN DE VIDEOJUEGOS ---");
+                Console.WriteLine("1. Almacenar videojuego");
+                Console.WriteLine("2. Mostrar videojuegos por categoría");
+                Console.WriteLine("3. Salir");
+                Console.Write("Selecciona una opción: ");
+                
+                if (int.TryParse(Console.ReadLine(), out opcion))
+                {
+                    switch (opcion)
+                    {
+                        case 1:
+                            AlmacenarJuego();
+                            break;
+                        case 2:
+                            MostrarPorCategoria();
+                            break;
+                        case 3:
+                            Console.WriteLine("Saliendo del programa...");
+                            break;
+                        default:
+                            Console.WriteLine("Opción no válida.");
+                            break;
+                    }
+                }
+            } while (opcion != 3);
+        }
 
-// public void ApplyDiscount(Order o)
-// {
-//     if (o.Customer.IsVIP)
-//     {
-//         total = total * 0.9m;
-//     }
-// }
+        static void AlmacenarJuego()
+        {
+            Console.WriteLine("\nSelecciona el tipo de juego:");
+            Console.WriteLine("1. Juego Shoot");
+            Console.WriteLine("2. Aventura Gráfica");
+            Console.WriteLine("3. Simulación");
+            Console.Write("Opción: ");
+            string tipo = Console.ReadLine();
 
-// ACT 4
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+            Console.Write("Año de publicación: ");
+            int publicacion = Convert.ToInt32(Console.ReadLine());
+            Console.Write("Estudio de desarrollo: ");
+            string estudio = Console.ReadLine();
 
-// public int calculate(int a, int b)
-// {
-//     // Operaciones matemáticas
-//     int sum = a + b;
-//     int doubleSum = sum * 2;
-//     int result = doubleSum - 5;
+            switch (tipo)
+            {
+                case "1":
+                    Console.Write("Edad mínima autorizada (PEGI): ");
+                    int pegi = Convert.ToInt32(Console.ReadLine());
+                    listaJuegos.Add(new JuegoShoot(nombre, publicacion, estudio, pegi));
+                    Console.WriteLine("Juego Shoot guardado con éxito.");
+                    break;
 
-//     return result;
-// }
+                case "2":
+                    listaJuegos.Add(new AventuraGrafica(nombre, publicacion, estudio));
+                    Console.WriteLine("Aventura Gráfica guardada con éxito.");
+                    break;
 
-// ACT 5
+                case "3":
+                    Console.Write("Ámbito (ej. ciudades, granjas): ");
+                    string ambito = Console.ReadLine();
+                    listaJuegos.Add(new Simulacion(nombre, publicacion, estudio, ambito));
+                    Console.WriteLine("Juego de Simulación guardado con éxito.");
+                    break;
 
-// public class User
-// {
-//     public int userId, age;
-//     public string name, email;
+                default:
+                    Console.WriteLine("Tipo de juego no válido. No se guardó nada.");
+                    break;
+            }
+        }
 
-//     public void set(int userId, int age, string name, string email)
-//     {
-//         this.userId = userId; this.age = age; this.name = name; this.email = email;
-//     }
+        static void MostrarPorCategoria()
+        {
+            Console.WriteLine("\n¿Qué categoría deseas mostrar?");
+            Console.WriteLine("1. Juego Shoot");
+            Console.WriteLine("2. Aventura Gráfica");
+            Console.WriteLine("3. Simulación");
+            Console.Write("Opción: ");
+            string cat = Console.ReadLine();
 
-//     public void checkAge()
-//     {
-//         // chequear edad
-//         if (age < 18)
-//         {
-//             Console.WriteLine("No");
-//         }
-//         else
-//         {
-//             Console.WriteLine("Si");
-//         }
-//     }
+            Console.WriteLine("\n--- LISTADO ---");
+            bool encontrado = false;
 
-//     public void sendEmail()
-//     {
-//         // enviar datos
-//         if (email.Length > 0)
-//         {
-//             // email es valido
-//             Console.WriteLine("Email sent to: " + email);
-//         }
-//     }
-// }
+            foreach (var juego in listaJuegos)
+            {
+                if (cat == "1" && juego is JuegoShoot)
+                {
+                    juego.MostrarInformacion();
+                    encontrado = true;
+                }
+                else if (cat == "2" && juego is AventuraGrafica)
+                {
+                    juego.MostrarInformacion();
+                    encontrado = true;
+                }
+                else if (cat == "3" && juego is Simulacion)
+                {
+                    juego.MostrarInformacion();
+                    encontrado = true;
+                }
+            }
 
-// ACT 6
-
-// Console.WriteLine("Enter your name: "); 
-// string name = Console.ReadLine();
-
-// Console.WriteLine("Enter your address: "); 
-// string address = Console.ReadLine();
-
-// Console.WriteLine("Enter your age: ");
-// int age = Convert.ToInt32(Console.ReadLine());
-
-// Console.WriteLine("Enter your phone number: "); 
-// string phoneNumber = Console.ReadLine();
-
-// Console.WriteLine("Name: " + name); 
-// Console.WriteLine("Address: " + address); 
-// Console.WriteLine("Age: " + age); 
-// Console.WriteLine("Phone Number: " + phoneNumber);
-
-// Console.ReadLine();
+            if (!encontrado)
+            {
+                Console.WriteLine("No hay juegos registrados en esta categoría.");
+            }
+        }
+    }
+}
